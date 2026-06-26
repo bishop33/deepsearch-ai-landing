@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:80px;}
+body{margin:0;font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#000000;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+button,input{font-family:inherit;}
+a{text-decoration:none;color:inherit;}
+::selection{background:#000000;color:#fff;}
+@keyframes ds-blink{0%,100%{opacity:1;}50%{opacity:0;}}
+@keyframes ds-wheel{0%{transform:translateY(0);opacity:0;}25%{opacity:1;}70%{opacity:1;}100%{transform:translateY(11px);opacity:0;}}
+@keyframes ds-hint-bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+@keyframes logo-marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.logo-track{animation:logo-marquee 42s linear infinite;}
+.logo-track:hover{animation-play-state:paused;}
+details>summary{list-style:none;cursor:pointer;outline:none;}
+details>summary::-webkit-details-marker{display:none;}
+.faq-v{transition:transform .25s ease;transform-origin:center;}
+details[open] .faq-v{transform:scaleY(0);}
+.lift{transition:opacity .3s ease;}
+.lnk{transition:opacity .2s ease;}
+.lnk:hover{opacity:0.6;}
+.try:hover{gap:12px;}
+.shotwrap:hover img{transform:scale(1.03);}
+.chip-btn:hover{background:#ebebe6 !important;transform:scale(1.06);}
+.chip-btn:hover .chip-arrow{background:#bcbcb4 !important;color:#15171c !important;}
+.chip-btn:hover .chip-arrow svg{animation:arrow-cycle .5s ease;}
+.send-btn:hover svg{animation:arrow-cycle .5s ease;}
+@keyframes arrow-cycle{0%{transform:translateY(0);opacity:1;}45%{transform:translateY(-150%);opacity:0;}55%{transform:translateY(150%);opacity:0;}100%{transform:translateY(0);opacity:1;}}
+.model-row{transition:background .15s ease;}
+.model-row:hover{background:#f5f6f8;}
+.feat-card svg{animation:feat-float 3.4s ease-in-out infinite;}
+.feat-card:nth-child(1) svg{animation-delay:0s;}
+.feat-card:nth-child(2) svg{animation-delay:.9s;}
+.feat-card:nth-child(3) svg{animation-delay:1.7s;}
+.feat-card:nth-child(4) svg{animation-delay:.4s;}
+.feat-card:nth-child(5) svg{animation-delay:2.2s;}
+.feat-card:nth-child(6) svg{animation-delay:1.2s;}
+.feat-card:nth-child(7) svg{animation-delay:2.7s;}
+.feat-card:nth-child(8) svg{animation-delay:.6s;}
+.feat-card:hover svg{animation:feat-float 1.4s ease-in-out infinite;}
+.feat-card{transition:background .25s ease;}
+.feat-card:hover{background:#fff !important;}
+#validation svg{animation:feat-float 3.6s ease-in-out infinite;}
+#validation>div:last-child>div:last-child>div:nth-child(2) svg{animation-delay:.9s;}
+#validation>div:last-child>div:last-child>div:nth-child(3) svg{animation-delay:1.8s;}
+#validation>div:last-child>div:first-child>div{transition:background .25s ease;}
+#validation>div:last-child>div:first-child>div:hover{background:#fff !important;}
+@keyframes feat-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+#faq details[open]{background:#fff !important;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.5) !important;}
+#gnb{transition:background .4s ease,border-color .4s ease;transform:translateZ(0);will-change:transform;isolation:isolate;}
+#gnb[data-theme="hero"]{background:rgba(255,255,255,0.8);}
+#gnb[data-theme="white"]{background:rgba(255,255,255,0.8);}
+#gnb[data-theme="dark"]{background:rgba(10,10,12,0.8);border-bottom-color:rgba(255,255,255,0.12);}
+#gnb[data-theme="dark"] a,#gnb[data-theme="dark"] .gnb-logo span{color:#fff !important;}
+#gnb[data-theme="dark"] .gnb-logo svg path:first-child{fill:#7b8696;}
+#gnb[data-theme="dark"] .gnb-start{background:#fff !important;color:#0f1011 !important;}
+</style>
+</helmet>
+
+<div style="width:100%;background:#fff;overflow-x:clip;">
+
+  <!-- ============ GNB ============ -->
+  <div id="gnb" data-theme="hero" style="position:fixed;top:0;left:0;width:100%;height:64px;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px clamp(20px,5vw,48px);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,0.07);">
+    <div style="width:min(1216px,100%);display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a href="#top" class="gnb-logo" style="display:flex;align-items:center;gap:12px;flex:none;">
+        <img src="assets/ds-symbol.svg" alt="DeepSearch" width="32" height="32" style="display:block;flex:none;" />
+        <span style="font-size:18px;font-weight:500;letter-spacing:-0.01em;color:#000000;white-space:nowrap;">DeepSearch AI</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:48px;flex-wrap:wrap;justify-content:center;">
+        <a href="#feature" class="lnk" style="font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#000000;white-space:nowrap;">기능 소개</a>
+        <a href="#validation" class="lnk" style="font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#000000;white-space:nowrap;">금융 데이터</a>
+        <a href="#faq" class="lnk" style="font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#000000;white-space:nowrap;">자주 묻는 질문</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:24px;flex:none;">
+        <button type="button" onClick="{{ openLogin }}" class="lnk" style="font-size:14px;font-weight:500;letter-spacing:-0.01em;color:#000000;white-space:nowrap;background:none;border:none;cursor:pointer;font-family:inherit;padding:0;">로그인</button>
+        <button type="button" class="gnb-start" onClick="{{ openLogin }}" style="border-radius:100px;background:#000000;color:#fff;border:none;padding:6px 16px;font-size:14px;font-weight:500;letter-spacing:-0.01em;cursor:pointer;white-space:nowrap;" style-hover="opacity:0.85;">시작하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LOGIN / INTENT MODAL ============ -->
+  <sc-if value="{{ loginOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLogin }}" style="position:fixed;inset:0;z-index:100;background:rgba(15,16,17,0.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div onClick="{{ stopProp }}" style="width:min(420px,100%);background:#fff;border-radius:20px;box-shadow:0 30px 90px -20px rgba(0,0,0,0.45);padding:32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;">
+        <span style="width:48px;height:48px;border-radius:12px;background:#eef0f3;display:flex;align-items:center;justify-content:center;color:#3a3f48;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"></path></svg></span>
+        <h3 style="margin:0;font-size:19px;font-weight:700;letter-spacing:-0.03em;color:#0f1011;">실제 채팅 화면으로 이동</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;letter-spacing:-0.02em;color:rgba(0,0,0,0.6);">클릭하면 <b>agents.deepsearch.com/app/chat</b> 채팅 화면으로 이동하고, 그 화면에서 회원가입(로그인)을 유도합니다.</p>
+        <button type="button" onClick="{{ closeLogin }}" style="margin-top:8px;border-radius:10px;background:#15171c;color:#fff;border:none;padding:11px 24px;font-size:14px;font-weight:600;letter-spacing:-0.02em;cursor:pointer;">확인</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ WELCOME / HERO ============ -->
+  <div id="top" style="width:100%;background:#fff;border-bottom:1px solid rgba(0,0,0,0.07);padding:160px clamp(20px,5vw,48px);margin-top:64px;display:flex;flex-direction:column;align-items:center;">
+    <div style="width:min(720px,100%);display:flex;flex-direction:column;align-items:center;gap:48px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;align-self:stretch;">
+        <span style="font-size:32px;font-weight:600;text-align:center;line-height:40px;letter-spacing:-0.5px;color:#0f1011;">Hello</span>
+        <span style="font-size:24px;font-weight:400;text-align:center;line-height:32px;letter-spacing:-0.5px;color:#0f1011;">어떤 금융 정보가 필요하신가요?</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:24px;align-self:stretch;">
+        <div onClick="{{ enterInput }}" style="display:flex;align-items:center;gap:8px;align-self:stretch;border-radius:2360px;border:1px solid transparent;background:{{ barBg }};box-shadow:0 3px 6px 0 rgba(0,0,0,0.13);padding:16px;cursor:text;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(15,16,17,0.5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M12 8v8M8 12h8"></path></svg>
+          <sc-if value="{{ showTyping }}" hint-placeholder-val="{{ true }}">
+            <span style="flex:1;min-width:0;font-size:16px;font-weight:400;line-height:24px;color:{{ askColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;transition:transform .4s ease,opacity .4s ease;transform:{{ askTransform }};opacity:{{ askOpacity }};">{{ askText }}<span style="display:inline-block;width:1.5px;height:17px;background:#d97757;margin-left:1px;vertical-align:-3px;animation:ds-blink 1.1s step-end infinite;"></span></span>
+          </sc-if>
+          <sc-if value="{{ inputMode }}" hint-placeholder-val="{{ false }}">
+            <input value="{{ userText }}" onInput="{{ onUserInput }}" onKeyDown="{{ onUserKey }}" onBlur="{{ onUserBlur }}" autoFocus="{{ true }}" placeholder="무엇이든 물어보세요" style="flex:1;min-width:0;border:none;outline:none;background:none;font-size:16px;font-weight:400;line-height:24px;color:#0f1011;" />
+          </sc-if>
+          <div data-model-menu="" style="position:relative;flex:none;">
+            <button type="button" onClick="{{ toggleModel }}" data-comment-anchor="fee156a3d4-circle" style="display:flex;align-items:center;gap:6px;border-radius:100px;border:none;padding:6px 10px;background:none;cursor:pointer;">
+              {{ currentIcon }}
+              <span style="font-size:12px;font-weight:500;letter-spacing:-0.01em;color:#000000;white-space:nowrap;">{{ modelName }}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{ modelOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;right:0;top:calc(100% + 10px);width:230px;background:#fff;border-radius:14px;box-shadow:0 16px 44px -10px rgba(0,0,0,0.22),0 0 0 1px rgba(0,0,0,0.06);padding:8px;display:flex;flex-direction:column;z-index:40;">
+                <sc-for list="{{ models }}" as="m" hint-placeholder-count="9">
+                  <div class="model-row" onClick="{{ m.select }}" style="{{ m.rowStyle }}">{{ m.icon }}<span style="{{ m.labelStyle }}">{{ m.name }}</span><sc-if value="{{ m.selected }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;width:7px;height:7px;border-radius:50%;background:#0060ff;flex:none;"></span></sc-if></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <button type="button" class="send-btn" onClick="{{ submitAsk }}" aria-label="전송" style="width:32px;height:32px;border-radius:50%;overflow:hidden;background:{{ askBtnBg }};display:flex;align-items:center;justify-content:center;color:{{ askBtnFg }};flex:none;border:none;cursor:pointer;transition:background .25s ease,color .25s ease;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+        </div>
+        <div style="height:124px;overflow:hidden;width:100%;display:flex;justify-content:center;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <sc-for list="{{ chipsAll }}" as="c" hint-placeholder-count="6">
+              <div style="flex:none;transform:translateY(-{{ chipTranslate }});transition:{{ c.trans }};">
+                <button type="button" class="chip-btn" onClick="{{ c.onClick }}" style="height:36px;display:inline-flex;align-items:center;gap:10px;border:none;border-radius:100px;background:#F3F3F0;padding:0 6px 0 16px;cursor:pointer;font-size:14px;font-weight:400;letter-spacing:-0.02em;line-height:1.4;color:rgba(0,0,0,0.8);white-space:nowrap;transition:transform .2s ease,background .2s ease;">{{ c.text }}<span class="chip-arrow" style="flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden;background:#d8d8d2;display:flex;align-items:center;justify-content:center;color:#15171c;transition:background .2s ease,color .2s ease;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span></button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN FEATURE (pinned scroll journey) ============ -->
+  <div id="feature" style="position:relative;width:100%;background:#000000;height:360vh;">
+    <div id="scroll-hint" style="position:fixed;left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;bottom:36px;z-index:30;opacity:1;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;animation:ds-hint-bob 2.4s ease-in-out infinite;transition:opacity .35s ease;background:rgba(255,255,255,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:16px 20px;box-shadow:0 6px 20px -8px rgba(0,0,0,0.12);">
+      <span style="font-size:11px;font-weight:500;letter-spacing:0.14em;color:rgba(0,0,0,0.45);">SCROLL</span>
+      <div style="width:24px;height:38px;border-radius:13px;border:1.5px solid rgba(0,0,0,0.32);display:flex;justify-content:center;padding-top:7px;box-sizing:border-box;">
+        <span style="width:3.5px;height:8px;border-radius:2px;background:rgba(0,0,0,0.5);animation:ds-wheel 1.7s ease-in-out infinite;"></span>
+      </div>
+    </div>
+    <div id="feat-stage" style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:120px;padding:72px clamp(20px,5vw,48px) 136px;" data-comment-anchor="fb6871311c-div">
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:18px 0;overflow:hidden;background:#fff;border-top:1px solid rgba(0,0,0,0.08);">
+        <div class="logo-track" style="display:flex;width:max-content;align-items:center;">
+          <sc-for list="{{ marqueeLogos }}" as="lg" hint-placeholder-count="18">
+            <div style="flex:none;display:flex;align-items:center;justify-content:center;padding:0 30px;height:42px;">
+              <div style="{{ lg.style }}"></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div id="feat-title" style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;padding:0 clamp(20px,5vw,48px);flex:none;will-change:transform,opacity;">
+        <h2 style="margin:0;font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#f4f4f6;text-wrap:balance;">원하는 금융 정보를 찾아 보세요</h2>
+        <p style="margin:0;white-space:pre-line;font-size:clamp(15px,2vw,18px);font-weight:400;line-height:1.5;letter-spacing:-0.02em;color:#f4f4f6;">금융 데이터는 흩어져 있고, AI는 자주 틀립니다.
+딥서치 AI는 검증된 데이터에 근거하고 숫자는 직접 계산해 정확하게 답변합니다.</p>
+      </div>
+      <div id="feat-content" style="width:min(1216px,100%);margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(28px,3vw,56px);align-items:center;justify-content:space-between;flex:none;will-change:transform;">
+        <!-- left: rail + crossfading text steps -->
+        <div style="flex:1 1 360px;max-width:560px;display:flex;gap:clamp(24px,3vw,64px);align-items:stretch;min-width:0;">
+          <div style="position:relative;width:2px;flex:none;align-self:stretch;min-height:340px;background:rgba(255,255,255,0.15);overflow:hidden;border-radius:2px;">
+            <div id="feat-rail" style="position:absolute;left:0;top:0;width:2px;height:25%;background:#0060ff;border-radius:2px;transition:transform .45s cubic-bezier(.16,1,.3,1);"></div>
+          </div>
+          <div style="flex:1;min-width:0;max-width:400px;position:relative;min-height:clamp(240px,32vh,300px);">
+            <div data-fstep="0" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:32px;align-items:flex-start;transition:opacity .4s ease,transform .4s ease;">
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <span style="white-space:pre-line;font-size:clamp(26px,3.4vw,32px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#f4f4f6;">국내·해외 투자 시장의
+이슈를 확인하세요</span>
+                <p style="margin:0;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(255,255,255,0.7);">지수·종목·ETF부터 오늘의 이슈, 트렌딩 테마, 배당까지. 국내·해외 시장을 한 화면에 모아, 흩어진 정보를 좇지 않고 한눈에 읽습니다.</p>
+              </div>
+              <button type="button" onClick="{{ openLogin }}" class="try" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:0;cursor:pointer;font-size:16px;font-weight:600;letter-spacing:-0.02em;color:#f4f4f6;transition:gap .25s ease;">투자 정보<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+            </div>
+            <div data-fstep="1" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:32px;align-items:flex-start;opacity:0;transition:opacity .4s ease,transform .4s ease;">
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <span style="white-space:pre-line;font-size:clamp(26px,3.4vw,32px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#f4f4f6;">비상장 기업 정보를
+찾을 수 있어요</span>
+                <p style="margin:0;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(255,255,255,0.7);" data-comment-anchor="edd87bed58-p">회사 개요·재무·지분 구조·매출 구조부터 문서·뉴스까지. 상장사는 물론, 어디서도 찾기 힘든 비상장 기업을 정확하게 찾아 깊이까지 파악합니다.</p>
+              </div>
+              <button type="button" onClick="{{ openLogin }}" class="try" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:0;cursor:pointer;font-size:16px;font-weight:600;letter-spacing:-0.02em;color:#f4f4f6;transition:gap .25s ease;">기업 정보<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+            </div>
+            <div data-fstep="2" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:32px;align-items:flex-start;opacity:0;transition:opacity .4s ease,transform .4s ease;">
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <span style="white-space:pre-line;font-size:clamp(26px,3.4vw,32px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#f4f4f6;">내 자료가
+지식이 됩니다</span>
+                <p style="margin:0;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(255,255,255,0.7);">관심 기업·종목·문서를 컬렉션에 모아두면, 그 안에서 다시 찾고 분석하고 대화로 이어집니다. 한 번 모은 자료를 언제든 꺼내 씁니다.</p>
+              </div>
+              <button type="button" onClick="{{ openLogin }}" class="try" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:0;cursor:pointer;font-size:16px;font-weight:600;letter-spacing:-0.02em;color:#f4f4f6;transition:gap .25s ease;">지식 컬렉션<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+            </div>
+            <div data-fstep="3" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:32px;align-items:flex-start;opacity:0;transition:opacity .4s ease,transform .4s ease;">
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <span style="white-space:pre-line;font-size:clamp(26px,3.4vw,32px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#f4f4f6;">궁금한 금융 정보를
+물어보세요.</span>
+                <p style="margin:0;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(255,255,255,0.7);">시장 전반을 자유롭게 묻거나, 특정 종목·기업을 짚어 깊이 파고듭니다. 모든 답은 검증된 공시·거래소의 검증된 데이터를 기반으로 정확한 답변을 합니다.</p>
+              </div>
+              <button type="button" onClick="{{ openLogin }}" class="try" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:0;cursor:pointer;font-size:16px;font-weight:600;letter-spacing:-0.02em;color:#f4f4f6;transition:gap .25s ease;">금융 AI Chat<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- right: 600×600 box, screenshot cropped & inset 64px (Figma) -->
+        <div style="flex:0 0 auto;width:clamp(320px,42vw,600px);height:480px;position:relative;align-self:center;border-radius:16px;background:#141418;border:1px solid rgba(255,255,255,0.1);overflow:hidden;">
+          <img data-fimg="0" src="assets/v4-feature.png" alt="투자정보 대시보드" style="position:absolute;left:24px;top:24px;width:calc(100% - 48px);height:calc(100% - 24px);object-fit:cover;object-position:top center;border-radius:8px 8px 0 0;display:block;box-shadow:0 8px 16px 0 rgba(0,0,0,0.25);transition:opacity .5s ease;">
+          <img data-fimg="1" src="assets/ds-company-mirae.png" alt="기업정보 화면" style="position:absolute;left:24px;top:24px;width:calc(100% - 48px);height:calc(100% - 24px);object-fit:cover;object-position:top center;border-radius:8px 8px 0 0;display:block;box-shadow:0 8px 16px 0 rgba(0,0,0,0.25);opacity:0;transition:opacity .5s ease;">
+          <img data-fimg="2" src="assets/ds-invest-hd.png" alt="지식 컬렉션 화면" style="position:absolute;left:24px;top:24px;width:calc(100% - 48px);height:calc(100% - 24px);object-fit:cover;object-position:top center;border-radius:8px 8px 0 0;display:block;box-shadow:0 8px 16px 0 rgba(0,0,0,0.25);opacity:0;transition:opacity .5s ease;">
+          <img data-fimg="3" src="assets/mf-step-42a41a.png" alt="금융 AI Chat 화면" style="position:absolute;left:24px;top:24px;width:calc(100% - 48px);height:calc(100% - 24px);object-fit:cover;object-position:top center;border-radius:8px 8px 0 0;display:block;box-shadow:0 8px 16px 0 rgba(0,0,0,0.25);opacity:0;transition:opacity .5s ease;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VALIDATION ============ -->
+  <div id="validation" style="width:100%;background:#fff;border:1px solid rgba(0,0,0,0.1);padding:160px clamp(20px,5vw,48px);display:flex;flex-direction:column;align-items:center;gap:clamp(64px,8vw,120px);">
+    <div data-reveal="" style="width:min(1216px,100%);display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center;">
+      <h2 style="margin:0;font-size:clamp(30px,4.5vw,40px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#000000;text-wrap:balance;">검증된 데이터로 정확하게 답합니다</h2>
+      <p style="margin:0;white-space:pre-line;font-size:clamp(16px,2vw,18px);font-weight:400;line-height:1.5;letter-spacing:-0.02em;color:#000000;">금융 데이터는 흩어져 있고, AI는 자주 틀립니다.
+딥서치 AI는 검증된 데이터에 근거하고 숫자는 직접 계산해 정확하게 답변합니다.</p>
+    </div>
+    <div style="width:min(1216px,100%);display:flex;flex-direction:column;gap:24px;">
+      <!-- problem cards -->
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+        <div style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;">
+          <span style="font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;">찾기 어려운 기업</span>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">분석해야 할 기업이 비상장이거나 해외 기업이라는 이유로, 자료를 찾는 것부터 막힙니다.</span>
+        </div>
+        <div style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;">
+          <span style="font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;">흩어진 데이터</span>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">기업 하나를 보려고 공시·시세·뉴스·리포트를 여기저기서 모으다 보면, 정작 판단할 시간이 사라집니다.</span>
+        </div>
+        <div style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;">
+          <span style="font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;">믿기 어려운 답</span>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">AI에 물으면 답은 빨리 오지만, 출처가 없어 그 숫자를 그대로 써도 될지 확신이 서지 않습니다.</span>
+        </div>
+      </div>
+      <!-- stats -->
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+        <div style="background:#fff;border:1px solid rgba(0,0,0,0.1);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:32px;align-items:flex-start;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c2.6 2.7 4 6 4 9.5s-1.4 6.8-4 9.5c-2.6-2.7-4-6-4-9.5s1.4-6.8 4-9.5z"></path></svg>
+          <div style="display:flex;flex-direction:column;">
+            <span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#0060ff;">커버리지</span>
+            <span style="font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-0.02em;color:#0060ff;">150만+</span>
+          </div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">상장 기업은 어디서나 볼 수 있지만, 정작 분석이 필요한 비상장 기업 데이터는 구하기 어렵습니다. 150만 개 이상의 비상장기업 재무·지분·기업 정보를 다뤄, 상장사부터 비상장사까지 한곳에서 분석합니다.</span>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(0,0,0,0.1);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:32px;align-items:flex-start;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg>
+          <div style="display:flex;flex-direction:column;">
+            <span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#3b8eff;">데이터</span>
+            <span style="font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-0.02em;color:#3b8eff;">20억 건+</span>
+          </div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">1990년대부터 30여 년간 공시·뉴스·증권사 리포트·재무 데이터를 모아 20억 건 이상을 쌓았습니다. 과거 데이터에 머무르지 않고 새 공시와 시세를 실시간으로 반영해, 늘 최신 상태로 답합니다.</span>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(0,0,0,0.1);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:32px;align-items:flex-start;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4 12 14.01l-3-3"></path></svg>
+          <div style="display:flex;flex-direction:column;">
+            <span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#57b5e6;">환각률</span>
+            <span style="font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-0.02em;color:#57b5e6;">5% 미만</span>
+          </div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">금융에서는 숫자 하나의 오류가 치명적입니다. DeepSearch AI는 숫자를 LLM에 맡기지 않고 결정론 엔진으로 직접 계산해, 같은 질문에는 같은 답을 보장합니다. 환각 발생률은 5% 미만입니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EXTRA FEATURES ============ -->
+  <div id="extra" style="width:100%;background:#fff;border-bottom:1px solid rgba(0,0,0,0.07);padding:160px clamp(20px,5vw,48px);display:flex;flex-direction:column;align-items:center;">
+    <div style="width:min(1216px,100%);display:flex;flex-direction:column;gap:clamp(64px,8vw,120px);">
+      <div data-reveal="" style="display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center;">
+        <h2 style="margin:0;font-size:clamp(30px,4.5vw,40px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#000000;text-wrap:balance;">이런 것도 할 수 있습니다</h2>
+        <p style="margin:0;white-space:pre-line;font-size:clamp(16px,2vw,18px);font-weight:400;line-height:1.5;letter-spacing:-0.02em;color:#000000;">기업 발굴, 리스크 모니터링, API 연동, 온프레미스 구축까지 폭넓게 지원합니다.</p>
+      </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;">
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">출처 추적</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">모든 답변의 수치는 원천 데이터로 거슬러 올라가 직접 확인할 수 있어요.</span>
+        </div>
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">기업 발굴</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">조건에 맞는 상장·비상장 기업을 자연어로 찾아 한 번에 정리해요.</span>
+        </div>
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">리스크 모니터링</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">관심 종목·기업의 공시와 이슈를 감지해 변화를 먼저 알려드려요.</span>
+        </div>
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">데일리 브리핑</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">시황, 종목 관련 핵심 이슈를 매일 아침 요약해 받아 볼 수 있어요.</span>
+        </div>
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c2.6 2.7 4 6 4 9.5s-1.4 6.8-4 9.5c-2.6-2.7-4-6-4-9.5s1.4-6.8 4-9.5z"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">다국어 리서치</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">영문 공시·어닝콜·해외 뉴스를 자연스러운 한국어로 정리해 분석해요.</span>
+        </div>
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">API 연동</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">분석 결과와 재무 데이터를 Finorma API로 바로 호출해요.</span>
+        </div>
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">온프레미스 구축</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">내부망에서 안전하게 구동하도록 온프레미스 LLM으로 구축할 수 있어요.</span>
+        </div>
+        <div class="feat-card" style="background:#f6f6f4;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span style="font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;white-space:nowrap;">지식 컬렉션</span></div>
+          <span style="font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-0.03em;color:rgba(0,0,0,0.8);">자주 쓰는 자료를 컬렉션으로 모아두면 답변에 함께 근거로 활용해요.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FAQ ============ -->
+  <div id="faq" style="width:100%;background:#fff;border-bottom:1px solid rgba(0,0,0,0.07);padding:clamp(80px,10vw,120px) clamp(20px,5vw,48px);display:flex;flex-direction:column;align-items:center;gap:56px;">
+    <h2 style="margin:0;font-size:clamp(30px,4.5vw,40px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#000000;text-align:center;">자주 묻는 질문</h2>
+    <div style="width:min(800px,100%);display:flex;flex-direction:column;gap:8px;">
+      <details style="border-radius:8px;background:#fafaf9;padding:24px;">
+        <summary style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;"><span style="flex:1;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;">이미 ChatGPT를 사용하고 있는데, 왜 딥서치 AI를 사용해야 하나요?</span><span style="position:relative;width:12px;height:12px;flex:none;margin-top:4px;"><span style="position:absolute;top:5px;left:0;width:12px;height:2px;background:#000000;border-radius:2px;"></span><span class="faq-v" style="position:absolute;top:0;left:5px;width:2px;height:12px;background:#000000;border-radius:2px;"></span></span></summary>
+        <p style="margin:24px 0 0;font-size:16px;font-weight:400;line-height:1.7;letter-spacing:-0.02em;color:rgba(0,0,0,0.8);">범용 AI는 빠르지만 출처가 없고 가끔 틀립니다. 딥서치 AI는 검증된 공시·거래소 데이터에 근거하고 숫자는 결정론 엔진이 직접 계산해, 출처와 함께 정확하게 답합니다. 상장은 물론 비상장·해외 기업까지 한곳에서 다루고, 확신이 서지 않으면 틀린 답 대신 답하지 않습니다 — 한 번의 오류가 치명적인 금융에서 믿고 쓸 수 있는 이유입니다.</p>
+      </details>
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <details style="border-radius:8px;background:#fafaf9;padding:24px;">
+          <summary style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;"><span style="flex:1;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#000000;">{{ f.q }}</span><span style="position:relative;width:12px;height:12px;flex:none;margin-top:4px;"><span style="position:absolute;top:5px;left:0;width:12px;height:2px;background:#000000;border-radius:2px;"></span><span class="faq-v" style="position:absolute;top:0;left:5px;width:2px;height:12px;background:#000000;border-radius:2px;"></span></span></summary>
+          <p style="margin:24px 0 0;font-size:16px;font-weight:400;line-height:1.7;letter-spacing:-0.02em;color:rgba(0,0,0,0.8);">{{ f.a }}</p>
+        </details>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ============ CTA (dark) ============ -->
+  <div id="cta" style="width:100%;background:linear-gradient(180deg,#FFFFFF 0%,#F6F6F6 100%);padding:clamp(80px,12vw,120px) clamp(20px,5vw,48px) 0;display:flex;flex-direction:column;align-items:center;overflow:hidden;">
+    <div style="width:min(1216px,100%);display:flex;flex-direction:column;align-items:center;gap:0;">
+      <div style="display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center;">
+        <h2 style="margin:0;font-size:clamp(30px,4.5vw,40px);font-weight:600;line-height:1.3;letter-spacing:-0.03em;color:#000000;text-wrap:balance;">금융 AI를 먼저 경험해 보세요</h2>
+        <p style="margin:0;white-space:pre-line;font-size:clamp(16px,2vw,18px);font-weight:400;line-height:1.5;letter-spacing:-0.02em;color:rgba(0,0,0,0.6);">금융 의사결정의 80%는 리서치와 자료 수집을 하는 것 입니다.
+금융을 잘 아는 딥서치 AI를 경험하고 시간을 절약하세요.</p>
+      </div>
+      <button type="button" onClick="{{ openLogin }}" style="display:inline-flex;align-items:center;gap:8px;border-radius:100px;background:#000000;color:#fff;border:none;padding:16px 24px 16px 32px;font-size:16px;font-weight:600;letter-spacing:-0.02em;cursor:pointer;margin-top:48px;" style-hover="opacity:0.85;">바로 시작하기<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+      <div onMouseEnter="{{ ctaPause }}" onMouseLeave="{{ ctaResume }}" style="position:relative;width:100%;max-width:1024px;height:clamp(280px,42vw,600px);border-radius:8px 8px 0 0;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,0.35);margin-top:80px;background:#0a0a0a;">
+        <sc-for list="{{ ctaScreens }}" as="s" hint-placeholder-count="3">
+          <img src="{{ s.img }}" alt="DeepSearch AI 화면" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:none;transform:none;opacity:{{ s.opacity }};z-index:{{ s.z }};">
+        </sc-for>
+        <div style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:100px;background:rgba(255,255,255,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -10px rgba(0,0,0,0.4);z-index:2;">
+          <sc-for list="{{ ctaPills }}" as="p" hint-placeholder-count="3">
+            <button type="button" onClick="{{ p.onClick }}" style="{{ p.style }}">{{ p.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SIGNUP INFO MODAL ============ -->
+  <sc-if value="{{ signupOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSignup }}" style="position:fixed;inset:0;z-index:120;background:rgba(15,16,17,0.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div onClick="{{ stopProp }}" style="width:min(420px,100%);background:#fff;border-radius:20px;box-shadow:0 30px 90px -20px rgba(0,0,0,0.45);padding:32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;">
+        <span style="width:48px;height:48px;border-radius:12px;background:#eef0f3;display:flex;align-items:center;justify-content:center;color:#0f1011;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg></span>
+        <h3 style="margin:0;font-size:19px;font-weight:700;letter-spacing:-0.03em;color:#0f1011;">회원가입 안내</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;letter-spacing:-0.02em;color:rgba(0,0,0,0.6);">딥서치 AI는 현재 베타로 운영 중입니다. 가입하시면 검증된 금융 데이터 기반의 AI를 무료로 먼저 경험하실 수 있습니다.</p>
+        <button type="button" onClick="{{ closeSignup }}" style="margin-top:8px;border-radius:10px;background:#15171c;color:#fff;border:none;padding:11px 24px;font-size:14px;font-weight:600;letter-spacing:-0.02em;cursor:pointer;">확인</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ FOOTER ============ -->
+  <div style="width:100%;background:#fff;padding:40px clamp(20px,5vw,48px);display:flex;flex-direction:column;align-items:center;">
+    <div style="width:min(1216px,100%);display:flex;flex-direction:column;gap:28px;">
+      <div style="display:flex;flex-direction:column;gap:13px;">
+        <span style="font-size:16px;font-weight:600;line-height:1.5;color:#000000;">(주)딥서치</span>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;line-height:1.5;color:rgba(0,0,0,0.8);">
+            <span>대표: 김재윤</span><span style="color:rgba(0,0,0,0.2);">|</span>
+            <span>사업자등록번호: 603-81-82945</span><span style="color:rgba(0,0,0,0.2);">|</span>
+            <span>통신판매신고번호 제 2014-서울영등포-0256호</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;line-height:1.5;color:rgba(0,0,0,0.8);">
+            <span>서울시 영등포구 의사당대로 82 (여의도동 27-3) 11층</span><span style="color:rgba(0,0,0,0.2);">|</span>
+            <span>대표번호: 070-8711-3338</span><span style="color:rgba(0,0,0,0.2);">|</span>
+            <span>고객문의: contact@deepsearch.com</span>
+          </div>
+        </div>
+      </div>
+      <span style="font-size:14px;line-height:1.5;color:rgba(0,0,0,0.8);">© DeepSearch All rights reserve</span>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:960},&quot;disableReveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  LOGOS = [
+    { src: "assets/ab63555dc85b1fde.png", w: 128 }, // 한국증권금융
+    { src: "assets/08082d6cd6285a39.png", w: 75 },  // Kbank
+    { src: "assets/c3f5c0002812d3ef-crop.png", w: 112 }, // kakaobank
+    { src: "assets/9bfb932b9d616b17.png", w: 129 }, // NPS 국민연금공단
+    { src: "assets/82c49f13e2c60e19.png", w: 128 }, // KRX 한국거래소
+    { src: "assets/6770964e32a5a96d.png", w: 124 }, // NEXTRADE
+    { src: "assets/9b61db2d4aa2f2b3.png", w: 133 }, // 한국투자증권
+    { src: "assets/916d81fde9b384a0.png", w: 95 }, // koscom
+    { src: "assets/1f1f70e96962349b.png", w: 119 }, // NH투자증권
+  ];
+
+  FAQS = [
+    { q: "답변의 데이터 출처는 어디인가요?", a: "전자공시(DART), 한국거래소·해외 거래소 시세, 증권사 리포트, 뉴스, IR·재무 데이터 등 검증된 출처를 자체 데이터베이스로 정리해 활용합니다. 모든 답변의 수치는 원천 출처로 추적할 수 있습니다." },
+    { q: "AI가 틀린 답(환각)을 줄 위험은 없나요?", a: "숫자는 LLM에 맡기지 않고 결정론 엔진으로 직접 계산하며, 근거가 확인되지 않는 내용은 생성하지 않습니다. 같은 질문에는 같은 답을 보장하고, 환각 발생률은 5% 미만입니다." },
+    { q: "비상장 기업이나 해외 기업 정보는 어떤게 있나요?", a: "상장 기업은 물론 150만 곳 이상의 비상장·해외 기업의 재무, 지분구조, 매출구조, 기업 문서와 뉴스까지 다룹니다. 자료를 찾기 어려운 기업도 한 화면에서 파악할 수 있습니다." },
+    { q: "데이터는 얼마나 최신인가요?", a: "신규 공시와 뉴스, 시세를 실시간으로 반영해 항상 최신 데이터로 분석합니다. 과거 30여 년치 데이터와 함께 오늘의 흐름까지 한곳에서 확인할 수 있습니다." },
+    { q: "보안이 중요한데 내부망에서 쓸 수 있나요?", a: "온프레미스 LLM 구축을 지원해 데이터 주권과 보안을 지키면서 내부망 환경에서 운영할 수 있습니다. 금융기관의 보안 요건에 맞춰 함께 설계합니다." },
+  ];
+
+  ASK_QUERIES = [
+    "삼성전자 최근 3년 ROIC 추이 분석해줘",
+    "영업이익 1조 이상 반도체 기업 알려줘",
+    "에너지 생산 관련 미국 종목 찾아줘",
+    "2차전지 ETF 구성 종목 비교해줘",
+    "비상장 기업 미래에셋 재무 보여줘",
+  ];
+  MODELS = [
+    { name: "GPT-5.5", prov: "openai" },
+    { name: "GPT-5.4", prov: "openai" },
+    { name: "GPT-5.4 mini", prov: "openai" },
+    { name: "Claude Opus 4.8", prov: "claude" },
+    { name: "Claude Sonnet 4.6", prov: "claude" },
+    { name: "Claude Haiku 4.5", prov: "claude" },
+    { name: "Gemini 3.5 Flash", prov: "gemini" },
+    { name: "Gemini 3.1 Flash Lite", prov: "gemini" },
+    { name: "Gemini 3.1 Pro", prov: "gemini" },
+  ];
+  CHIP_POOL = [
+    "삼성전자의 최근 3년 ROIC 추이와 주요 변동 원인을 분석해줘",
+    "영업이익 1조 이상의 반도체 기업 알려줘",
+    "2차전지 ETF 구성 종목을 비교해줘",
+    "비상장 기업 토스의 최근 투자 유치 현황 알려줘",
+    "美 금리 인하가 코스피에 미칠 영향 정리해줘",
+    "배당수익률 높은 코스피 종목 찾아줘",
+  ];
+  CTA_SCREENS = [
+    { img: "assets/dsai-img2.png", label: "투자정보" },
+    { img: "assets/dsai-img3.png", label: "기업정보" },
+    { img: "assets/dsai-img5.png", label: "종목 분석" },
+    { img: "assets/dsai - image 6.png", label: "기업검색" },
+  ];
+
+  state = { askText: "", modelSel: 8, modelOpen: false, loginOpen: false, inputMode: false, userText: "", cstep: 0, chipNoTrans: false, askExit: false, previewQuery: "", ctaScreen: 0, ctaPrev: -1, signupOpen: false };
+
+  modelIcon(prov, size) {
+    const R = window.React; const s = size || 16;
+    const src = prov === "claude" ? "assets/icon-claude.svg" : prov === "gemini" ? "assets/icon-gemini.svg" : "assets/icon-chatgpt.svg";
+    return R.createElement("img", { src: src, width: s, height: s, alt: prov, style: { display: "block", flex: "none" } });
+  }
+
+  startAskTyping() {
+    if (this.props.typeAnimation === false) { this.setState({ askText: this.CHIP_POOL[0] }); return; }
+    let ci = 0, mode = "typing", delay = 90; this._cstep = 0;
+    const len = this.CHIP_POOL.length;
+    const tick = () => {
+      const full = this.CHIP_POOL[this._cstep % len];
+      if (mode === "typing") {
+        ci++; this.setState({ askText: full.slice(0, ci) });
+        if (ci >= full.length) { mode = "pausing"; delay = 2000; }
+        else delay = 78 + Math.random() * 34;
+      } else if (mode === "exiting") {
+        ci = 0;
+        this.setState({ askText: "", askExit: false });
+        mode = "typing"; delay = 360;
+      } else {
+        // bar text slides up AND chips advance together (visually linked)
+        this._cstep = this._cstep + 1;
+        this.setState({ askExit: true, cstep: this._cstep, chipNoTrans: false });
+        if (this._cstep >= len) {
+          setTimeout(() => { this._cstep = 0; this.setState({ cstep: 0, chipNoTrans: true }); }, 620);
+        }
+        mode = "exiting"; delay = 430;
+      }
+      this._askT = setTimeout(tick, delay);
+    };
+    this._askT = setTimeout(tick, 600);
+  }
+
+  componentDidMount() {
+    this.startAskTyping();
+    this.startCtaTimer();
+    this._modelClick = (e) => { if (this.state.modelOpen && e.target.closest && !e.target.closest("[data-model-menu]")) this.setState({ modelOpen: false }); };
+    document.addEventListener("click", this._modelClick);
+    const gnb = document.getElementById("gnb");
+    this._gnbScroll = () => {
+      if (!gnb) return;
+      const p = 34;
+      const cta = document.getElementById("cta");
+      const top = document.getElementById("top");
+      const c = cta && cta.getBoundingClientRect();
+      const t = top && top.getBoundingClientRect();
+      const feat = document.getElementById("feature");
+      const f = feat && feat.getBoundingClientRect();
+      let th = "white";
+      if ((window.pageYOffset || 0) < 10) th = "hero";
+      else if (f && f.top <= p && f.bottom >= p) th = "dark";
+      else if (t && t.bottom >= p) th = "hero";
+      if (gnb.getAttribute("data-theme") !== th) gnb.setAttribute("data-theme", th);
+    };
+    window.addEventListener("scroll", this._gnbScroll, { passive: true });
+    this._gnbScroll();
+    if (!this.props.disableReveal) {
+      const els = Array.from(document.querySelectorAll("[data-reveal]"));
+      els.forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(26px)";
+        el.style.transition = "opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1)";
+      });
+      const io = new IntersectionObserver((ents) => {
+        ents.forEach((e) => {
+          if (e.isIntersecting) { e.target.style.opacity = "1"; e.target.style.transform = "none"; io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -8% 0px" });
+      els.forEach((el) => io.observe(el));
+      this._io = io;
+    }
+    this.startFeatureJourney();
+  }
+
+  startFeatureJourney() {
+    const wrap = document.getElementById("feature");
+    if (!wrap) return;
+    const steps = Array.from(document.querySelectorAll("[data-fstep]"));
+    const imgs = Array.from(document.querySelectorAll("[data-fimg]"));
+    const rail = document.getElementById("feat-rail");
+    const title = document.getElementById("feat-title");
+    const N = steps.length;
+    if (!N) return;
+    const loop = () => {
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const titleH = title ? title.offsetHeight : 0;
+      const scrolled = -rect.top;
+      // scroll hint: fixed at viewport bottom while the title screen shows, fades as you scroll in
+      const hint = document.getElementById("scroll-hint");
+      if (hint) {
+        // visible on first load (hero), fades out as soon as the user scrolls
+        const sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+        hint.style.opacity = String(Math.max(0, Math.min(1, 1 - sy / 280)));
+      }
+      // intro: title scrolls up & out, content rises to the exact center
+      const content = document.getElementById("feat-content");
+      const introEnd = vh * 0.7;
+      const intro = Math.max(0, Math.min(1, scrolled / introEnd));
+      if (title) { title.style.transform = "translateY(" + (-intro * (titleH + 180)) + "px)"; title.style.opacity = String(1 - intro); }
+      if (content) {
+        const target = (vh - content.offsetHeight) / 2 - 52;  // nudged up for optical center (bottom logo bar)
+        const shift = target - content.offsetTop;             // distance from its resting top
+        content.style.transform = "translateY(" + (intro * shift) + "px)";
+      }
+      // steps advance after the title has scrolled away
+      const pinTotal = rect.height - vh - introEnd;
+      let stepProg = pinTotal > 0 ? (scrolled - introEnd) / pinTotal : 0;
+      stepProg = Math.max(0, Math.min(1, stepProg));
+      const actF = stepProg * (N - 1);
+      const active = Math.round(actF);
+      steps.forEach((el, i) => {
+        const on = i === active;
+        el.style.opacity = on ? "1" : "0";
+        el.style.transform = "translateY(" + (on ? 0 : (i < active ? -16 : 16)) + "px)";
+        el.style.pointerEvents = on ? "auto" : "none";
+      });
+      imgs.forEach((el, i) => { el.style.opacity = i === active ? "1" : "0"; });
+      if (rail) rail.style.transform = "translateY(" + (active * 100) + "%)";
+      this._fraf = requestAnimationFrame(loop);
+    };
+    this._fraf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() { if (this._ctaTimer) clearInterval(this._ctaTimer); if (this._io) this._io.disconnect(); if (this._fraf) cancelAnimationFrame(this._fraf); if (this._askT) clearTimeout(this._askT); if (this._askResume) clearTimeout(this._askResume); if (this._chipT) clearInterval(this._chipT); if (this._modelClick) document.removeEventListener("click", this._modelClick); if (this._gnbScroll) window.removeEventListener("scroll", this._gnbScroll); }
+
+  startCtaTimer() {
+    if (this._ctaTimer) clearInterval(this._ctaTimer);
+    this._ctaTimer = setInterval(() => {
+      if (this._ctaPaused) return;
+      const n = this.CTA_SCREENS.length;
+      this.setState((s) => ({ ctaPrev: s.ctaScreen, ctaScreen: ((s.ctaScreen || 0) + 1) % n }));
+    }, 6500);
+  }
+
+  renderVals() {
+    const typed = this.state.askText || "";
+    const active = this.state.inputMode ? (this.state.userText || "").length > 0 : typed.length > 0;
+    const curProv = this.MODELS[this.state.modelSel].prov;
+    const barGrad = curProv === "gemini" ? "linear-gradient(90deg,transparent 0%,#F0A03A 8%,#E0556A 30%,#9168E0 50%,#4285F4 70%,#34A853 92%,transparent 100%)" : curProv === "claude" ? "linear-gradient(90deg,transparent 0%,#E8855C 10%,#D9684F 90%,transparent 100%)" : "linear-gradient(90deg,transparent 0%,#8FBBA0 10%,#3E8E5E 90%,transparent 100%)";
+    const logos = this.LOGOS.map((l) => ({
+      style: {
+        width: (l.w * 0.8) + "px", height: "34px", flex: "0 0 auto",
+        backgroundImage: "url(" + l.src + ")",
+        backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: (l.w * 0.8) + "px auto",
+        opacity: 1,
+      },
+    }));
+    const ctaActive = this.state.ctaScreen || 0;
+    const ctaPrev = this.state.ctaPrev;
+    const ctaScreens = this.CTA_SCREENS.map((s, i) => ({
+      img: s.img,
+      transform: i === ctaActive ? "translateY(0)" : (i === ctaPrev ? "translateY(100%)" : "translateY(-100%)"),
+      opacity: i === ctaActive ? "1" : "0",
+      z: i === ctaActive ? "2" : (i === ctaPrev ? "1" : "0"),
+    }));
+    const ctaPills = this.CTA_SCREENS.map((s, i) => ({
+      label: s.label,
+      onClick: () => { this.setState((st) => ({ ctaPrev: st.ctaScreen, ctaScreen: i })); this.startCtaTimer(); },
+      style: { padding: "9px 18px", borderRadius: "100px", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "13px", fontWeight: 600, letterSpacing: "-0.02em", whiteSpace: "nowrap", transition: "background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease", background: i === ctaActive ? "#0a0a0a" : "rgba(255,255,255,0.85)", color: i === ctaActive ? "#fff" : "#0a0a0a", boxShadow: i === ctaActive ? "0 6px 16px -6px rgba(0,0,0,0.55)" : "none", transform: i === ctaActive ? "translateY(-1px)" : "none" },
+    }));
+    return {
+      ctaScreens: ctaScreens,
+      ctaPills: ctaPills,
+      ctaPause: () => { this._ctaPaused = true; },
+      ctaResume: () => { this._ctaPaused = false; },
+      logos,
+      marqueeLogos: logos.concat(logos),
+      faqs: this.FAQS,
+      barBg: "linear-gradient(#fff,#fff) padding-box, linear-gradient(180deg, rgba(255,255,255,0) 28%, #ffffff 60%) border-box, " + barGrad + " border-box",
+      askText: typed,
+      askColor: active ? "#0f1011" : "rgba(15,16,17,0.5)",
+      askBtnBg: active ? "#0f1011" : "#ECEEF2",
+      askBtnFg: active ? "#fff" : "rgba(0,0,0,0.4)",
+      modelOpen: this.state.modelOpen,
+      modelName: this.MODELS[this.state.modelSel].name,
+      currentIcon: this.modelIcon(this.MODELS[this.state.modelSel].prov, 16),
+      toggleModel: (e) => { if (e) e.stopPropagation(); this.setState((s) => ({ modelOpen: !s.modelOpen })); },
+      loginOpen: this.state.loginOpen,
+      hasPreview: (this.state.previewQuery || "").length > 0,
+      noPreview: (this.state.previewQuery || "").length === 0,
+      previewQuery: this.state.previewQuery,
+      openLogin: (e) => { if (e) e.stopPropagation(); this.setState({ loginOpen: true, previewQuery: "", modelOpen: false }); },
+      submitAsk: (e) => { if (e) e.stopPropagation(); const q = (this.state.inputMode ? this.state.userText : this.state.askText) || ""; this.setState({ loginOpen: true, previewQuery: q.trim() || "삼성전자 ROIC 분석", modelOpen: false }); },
+      closeLogin: () => this.setState({ loginOpen: false }),
+      signupOpen: this.state.signupOpen,
+      openSignup: () => this.setState({ signupOpen: true }),
+      closeSignup: () => this.setState({ signupOpen: false }),
+      stopProp: (e) => { if (e) e.stopPropagation(); },
+      chipTranslate: ((this.state.cstep + 1) * 44) + "px",
+      chipsAll: this.CHIP_POOL.concat(this.CHIP_POOL).map((t, i) => {
+        const rel = i - (this.state.cstep + 1);
+        const delay = (rel >= 0 && rel <= 3) ? rel * 0.09 : 0;
+        return { text: t, trans: this.state.chipNoTrans ? "none" : ("transform .5s cubic-bezier(.16,1,.3,1) " + delay + "s"), onClick: () => this.setState({ loginOpen: true, previewQuery: t }) };
+      }),
+      inputMode: this.state.inputMode,
+      showTyping: !this.state.inputMode,
+      askTransform: this.state.askExit ? "translateY(-16px)" : "translateY(0)",
+      askOpacity: this.state.askExit ? "0" : "1",
+      userText: this.state.userText,
+      enterInput: () => { if (this._askT) clearTimeout(this._askT); this.setState({ inputMode: true, askText: "", askExit: false }); },
+      onUserInput: (e) => this.setState({ userText: e.target.value }),
+      onUserKey: (e) => { if (e.key === "Enter") { e.preventDefault(); const q = (this.state.userText || "").trim(); this.setState({ loginOpen: true, previewQuery: q || "삼성전자 ROIC 분석" }); } },
+      onUserBlur: () => {
+        if ((this.state.userText || "").trim().length === 0) {
+          this.setState({ inputMode: false, userText: "" });
+          if (this._askT) clearTimeout(this._askT);
+          this._askResume = setTimeout(() => this.startAskTyping(), 700);
+        }
+      },
+      models: this.MODELS.map((mm, i) => ({
+        name: mm.name,
+        icon: this.modelIcon(mm.prov, 16),
+        selected: i === this.state.modelSel,
+        rowStyle: { display: "flex", alignItems: "center", gap: "10px", padding: "9px 10px", borderRadius: "8px", cursor: "pointer", background: i === this.state.modelSel ? "#f5f6f8" : "transparent" },
+        labelStyle: { fontSize: "12px", letterSpacing: "-0.01em", color: i === this.state.modelSel ? "#000000" : "#23262c", fontWeight: i === this.state.modelSel ? 700 : 500, textDecoration: i === this.state.modelSel ? "underline" : "none", whiteSpace: "nowrap" },
+        select: () => this.setState({ modelSel: i, modelOpen: false }),
+      })),
+      goCta: () => { const el = document.getElementById("cta"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: "smooth" }); },
+    };
+  }
+}
+</script>
+</body>
+</html>
